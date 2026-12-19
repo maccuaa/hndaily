@@ -1,5 +1,5 @@
 # See https://bun.sh/guides/ecosystem/docker for the base pattern.
-FROM oven/bun:1.4.5@sha256:3aa040e5445efa09d75bb428a64ba50db13e2b3ac9b6b0c7f145615f62b2ee18 AS base
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS base
 WORKDIR /usr/src/app
 
 # Install dependencies into a temp directory first — cached separately from
@@ -17,7 +17,7 @@ RUN mkdir /data
 # Copy production dependencies and source code into the official distroless Bun
 # image (no shell, no package manager). Keep this stage COPY-only: there is no
 # /bin/sh to RUN and no passwd entries, so USER and --chown must be numeric.
-FROM oven/bun:1.4.5-distroless@sha256:3a210956422ad81cf7532e1fc1f2eb9275d6ef4c2337a9d25d530f798e80726a AS release
+FROM oven/bun:1.5.0-distroless@sha256:68cb4fac8a13b70a8f4921ef471fef7978959debf5b7381210665a873b354df2 AS release
 WORKDIR /usr/src/app
 COPY --from=install /temp/prod/node_modules node_modules
 COPY src ./src

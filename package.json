@@ -7,14 +7,13 @@
 		"start": "bun run src/index.ts",
 		"test": "bun test",
 		"typecheck": "bun check",
-		"lint": "oxlint src test",
-		"lint:fix": "oxlint --fix src test",
+		"lint": "bun lint --no-script src test",
+		"lint:fix": "bun lint --no-script --fix src test",
 		"fmt": "oxfmt --check src test",
 		"fmt:fix": "oxfmt --write src test"
 	},
 	"devDependencies": {
 		"bun-types": "1.5.0",
-		"oxfmt": "0.83.0",
-		"oxlint": "1.98.0"
+		"oxfmt": "0.83.0"
 	}
 }

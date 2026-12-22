@@ -250,7 +250,7 @@ export async function sendMail(
 		if (!config.secure) {
 			link.writeCommand("STARTTLS");
 			await expectCode(link, 220);
-			const tlsSocket = await deps.upgradeTls(socket as Socket, config.host);
+			const tlsSocket = await deps.upgradeTls(socket, config.host);
 			link.rebind(tlsSocket);
 
 			link.writeCommand(`EHLO ${EHLO_IDENTITY}`);

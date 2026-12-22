@@ -1,0 +1,11 @@
+[lint]
+ignorePatterns = ["data/"]
+
+[lint.categories]
+correctness = "error"
+suspicious = "warn"
+
+[lint.rules]
+# Every assertion it reports is deliberate: the error in a catch block, JSON from the
+# Hacker News APIs and the config file, and test doubles for fetch and sockets (23).
+"@typescript-eslint/no-unsafe-type-assertion" = "off"

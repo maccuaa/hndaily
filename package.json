@@ -9,11 +9,10 @@
 		"typecheck": "bun check",
 		"lint": "bun lint --no-script src test",
 		"lint:fix": "bun lint --no-script --fix src test",
-		"fmt": "oxfmt --check src test",
-		"fmt:fix": "oxfmt --write src test"
+		"fmt": "bun fmt --no-script --check src test",
+		"fmt:fix": "bun fmt --no-script src test"
 	},
 	"devDependencies": {
-		"bun-types": "1.5.0",
-		"oxfmt": "0.83.0"
+		"bun-types": "1.5.0"
 	}
 }

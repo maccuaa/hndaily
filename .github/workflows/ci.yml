@@ -20,14 +20,8 @@ jobs:
         with:
           bun-version: "1.5.0"
       - run: bun install --frozen-lockfile
-      - name: Check formatting
-        run: bun run fmt
-      - name: Lint
-        run: bun run lint
-      - name: Type check
-        run: bun run typecheck
-      - name: Run tests
-        run: bun test
+      - name: Check formatting, lint, type-check and test
+        run: bun run ci
 
   docker:
     name: Build & Push Docker Image

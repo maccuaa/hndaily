@@ -54,10 +54,7 @@ See [`.env.example`](.env.example) for the full list (SMTP connection details, c
 ```
 bun install
 cp config.example.json config.json   # edit as needed
-bun test
-bun run typecheck
-bun run lint
-bun run fmt
+bun run ci      # check formatting, lint, type-check and test, as CI does
 bun run start   # requires HNDAILY_SMTP_* env vars set; see .env.example
 ```
 

@@ -8,9 +8,9 @@
 		"test": "bun test",
 		"typecheck": "bun check",
 		"lint": "bun lint --no-script src test",
-		"lint:fix": "bun lint --no-script --fix src test",
-		"fmt": "bun fmt --no-script --check src test",
-		"fmt:fix": "bun fmt --no-script src test"
+		"format": "bun fmt src test",
+		"fix": "bun run lint --fix && bun run format",
+		"ci": "bun run format --check && bun run lint && bun run typecheck && bun run test"
 	},
 	"devDependencies": {
 		"bun-types": "1.5.0"
